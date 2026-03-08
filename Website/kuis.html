@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="beranda.html">Beranda</a>
+<a href="materi.html">Materi</a>
+<a href="kuis.html">Kuis</a>
+<a href="chatbook.html">Chatbook</a>
+</nav>
+
+<div class="quiz-box">
+
+<h2>Kuis Pemrograman Web</h2>
+
+<div id="question" class="question"></div>
+
+<div id="answers"></div>
+
+<button id="nextBtn">Soal Berikutnya</button>
+
+<h3 id="score"></h3>
+
+</div>
+
+<script>
+
+const quiz = [
+{
+question:"Apa kepanjangan dari HTML?",
+answers:[
+{ text:"High Text Machine Language", correct:false },
+{ text:"Hyper Tool Mark Language", correct:false },
+{ text:"Home Tool Markup Language", correct:false },
+{ text:"Hyper Text Markup Language", correct:true }
+]
+},
+
+{
+question:"Tag untuk membuat paragraf adalah?",
+answers:[
+{ text:"&lt;h1&gt;", correct:false },
+{ text:"&lt;p&gt;", correct:true },
+{ text:"&lt;br&gt;", correct:false },
+{ text:"&lt;div&gt;", correct:false }
+]
+},
+
+{
+question:"CSS digunakan untuk?",
+answers:[
+{ text:"Mengatur tampilan website", correct:true },
+{ text:"Membuat struktur website", correct:false },
+{ text:"Menyimpan data", correct:false },
+{ text:"Menghubungkan database", correct:false }
+]
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const scoreEl = document.getElementById("score");
+
+function showQuestion(){
+
+answersEl.innerHTML="";
+nextBtn.style.display="none";
+
+let q = quiz[currentQuestion];
+questionEl.innerHTML = q.question;
+
+q.answers.forEach(answer=>{
+const button = document.createElement("button");
+button.innerHTML = answer.text;
+button.classList.add("option");
+answersEl.appendChild(button);
+
+if(answer.correct){
+button.dataset.correct = answer.correct;
+}
+
+button.addEventListener("click", selectAnswer);
+});
+
+}
+
+function selectAnswer(e){
+
+const selectedBtn = e.target;
+const correct = selectedBtn.dataset.correct === "true";
+
+if(correct){
+selectedBtn.classList.add("correct");
+score++;
+}else{
+selectedBtn.classList.add("wrong");
+}
+
+Array.from(answersEl.children).forEach(button=>{
+if(button.dataset.correct==="true"){
+button.classList.add("correct");
+}
+button.disabled=true;
+});
+
+nextBtn.style.display="block";
+
+}
+
+function showScore(){
+questionEl.innerHTML="Kuis selesai!";
+answersEl.innerHTML="";
+scoreEl.innerHTML="Skor kamu: "+score+" dari "+quiz.length;
+nextBtn.style.display="none";
+}
+
+nextBtn.addEventListener("click", ()=>{
+
+currentQuestion++;
+
+if(currentQuestion<quiz.length){
+showQuestion();
+}else{
+showScore();
+}
+
+});
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

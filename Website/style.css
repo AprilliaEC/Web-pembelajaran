@@ -1,0 +1,227 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #e3f2fd, #fce4ec);
+  color: #333;
+}
+
+nav {
+  background: #1d2a35;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #04aa6d;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #d9eee1;
+  text-align: center;
+}
+
+.btn {
+  display: block;
+  width: 260px;
+  margin: 12px auto;
+  padding: 16px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.green { background:#04aa6d; color:white; }
+.yellow { background:#fff4a3; color:rgb(255, 255, 255); }
+.dark { background:#ffe07c; color:white; }
+.pink { background: rgb(188, 193, 255); color: rgb(255, 255, 255);}
+.red { background:#ffa5e1; color:rgb(255, 255, 255); }
+.blue { background:#7abfff; color:white; }
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #e65100;
+  margin-bottom: 15px;
+}
+
+p {
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+pre {
+  background: #1e1e1e;
+  color: #00ffcc;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #1d2a35;
+  color: white;
+}
+
+.quiz-box{
+max-width:600px;
+margin:50px auto;
+background: #d9eee1;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.question{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+background:#97e5ff;
+border:none;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.option:hover{
+background:#ddd;
+}
+
+.correct{
+background:#4CAF50;
+color:white;
+}
+
+.wrong{
+background:#e53935;
+color:white;
+}
+
+#nextBtn{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#04aa6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#nextBtn:hover{
+background:#03995f;
+}
+
+.chat-container{
+width:350px;
+height:500px;
+background:white;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+.header{
+background:#1877f2;
+color:white;
+padding:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.chat-box{
+flex:1;
+padding:10px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.message{
+padding:8px 12px;
+border-radius:10px;
+max-width:70%;
+}
+
+.user{
+background:#1877f2;
+color:white;
+align-self:flex-end;
+}
+
+.bot{
+background:#e4e6eb;
+align-self:flex-start;
+}
+
+.input-area{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+button{
+background:#1877f2;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0f5dc1;
+}

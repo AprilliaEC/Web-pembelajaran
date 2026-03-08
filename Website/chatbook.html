@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Chatbook</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="beranda.html">Beranda</a>
+<a href="materi.html">Materi</a>
+<a href="kuis.html">Kuis</a>
+<a href="chatbook.html">Chatbook</a>
+</nav>
+
+<div class="chat-container">
+
+<div class="header">
+Chatbook AI
+</div>
+
+<div class="chat-box" id="chatBox">
+<div class="message bot">Halo! Saya Chatbook 🤖</div>
+</div>
+
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Tulis pesan...">
+<button onclick="sendMessage()">Kirim</button>
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let text = input.value.trim();
+
+if(text === "") return;
+
+addMessage(text,"user");
+input.value="";
+
+setTimeout(()=>{
+botReply(text);
+},500);
+
+}
+
+function addMessage(text,type){
+
+let chatBox = document.getElementById("chatBox");
+
+let msg = document.createElement("div");
+msg.classList.add("message",type);
+msg.innerText = text;
+
+chatBox.appendChild(msg);
+chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+function botReply(userText){
+
+let reply="Saya tidak mengerti 🤔";
+
+if(userText.toLowerCase().includes("halo"))
+reply="Halo juga! 😊";
+
+else if(userText.toLowerCase().includes("siapa kamu"))
+reply="Saya Chatbook AI.";
+
+else if(userText.toLowerCase().includes("terima kasih"))
+reply="Sama-sama! 👍";
+
+addMessage(reply,"bot");
+
+}
+
+</script>
+
+</body>
+</html>
